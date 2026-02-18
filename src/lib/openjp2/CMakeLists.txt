@@ -1,8 +1,8 @@
 include_regular_expression("^.*$")
 
-#
-install( FILES  ${CMAKE_CURRENT_BINARY_DIR}/opj_config.h
- DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${OPENJPEG_INSTALL_SUBDIR} COMPONENT Headers)
+# #
+# install( FILES  ${CMAKE_CURRENT_BINARY_DIR}/opj_config.h
+#  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${OPENJPEG_INSTALL_SUBDIR} COMPONENT Headers)
 
 include_directories(
   ${${OPENJPEG_NAMESPACE}_BINARY_DIR}/src/lib/openjp2 # opj_config.h and opj_config_private.h
@@ -105,18 +105,18 @@ endif()
 set_target_properties(${OPENJPEG_LIBRARY_NAME} PROPERTIES ${OPENJPEG_LIBRARY_PROPERTIES})
 target_compile_options(${OPENJPEG_LIBRARY_NAME} PRIVATE ${OPENJP2_COMPILE_OPTIONS})
 
-# Install library
-install(TARGETS ${INSTALL_LIBS}
-  EXPORT OpenJPEGTargets
-  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT Applications
-  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT Libraries
-  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT Libraries
-)
+# # Install library
+# install(TARGETS ${INSTALL_LIBS}
+#   EXPORT OpenJPEGTargets
+#   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR} COMPONENT Applications
+#   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT Libraries
+#   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR} COMPONENT Libraries
+# )
 
-# Install includes files
-install(FILES openjpeg.h
-  DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${OPENJPEG_INSTALL_SUBDIR} COMPONENT Headers
-)
+# # Install includes files
+# install(FILES openjpeg.h
+#   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${OPENJPEG_INSTALL_SUBDIR} COMPONENT Headers
+# )
 
 if(BUILD_DOC)
 # install man page of the library
